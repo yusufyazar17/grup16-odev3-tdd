@@ -1,6 +1,18 @@
 from django.shortcuts import render
 
+from student_data import STUDENTS
+from student_search import find_student
+
 
 def search(request):
-    """Başlangıçta yalnızca yer tutucu sayfayı gösterir."""
-    return render(request, "students/search.html")
+    student_no = request.GET.get("student_no", "")
+    student = find_student(STUDENTS, student_no)
+    if student:
+        message = "Öğrenci bulundu."
+    else:
+        message = "Öğrenci numarası giriniz."
+    return render(
+        request,
+        "students/search.html",
+        {"student": student, "message": message},
+    )

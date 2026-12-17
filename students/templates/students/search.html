@@ -11,6 +11,8 @@
         form { display: flex; gap: .5rem; }
         input[type=text] { flex: 1; padding: .6rem; border: 1px solid #cbd5e1; border-radius: 6px; }
         button { padding: .6rem 1rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+        .card { background: #fff; border-radius: 10px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+        .card p { margin: .4rem 0; }
         #search-message { margin: 1rem 0; color: #475569; }
     </style>
 </head>
@@ -21,7 +23,13 @@
         <input type="text" id="student-no" name="student_no" placeholder="Öğrenci numarası">
         <button type="submit" id="search-button">Ara</button>
     </form>
-    <p id="search-message">Öğrenci numarası giriniz.</p>
+    <p id="search-message">{{ message }}</p>
+    {% if student %}
+    <section id="student-result" class="card">
+        <p>Öğrenci No: <strong id="result-student-no">{{ student.student_no }}</strong></p>
+        <p>Ad Soyad: <strong id="result-full-name">{{ student.full_name }}</strong></p>
+    </section>
+    {% endif %}
 </main>
 </body>
 </html>
