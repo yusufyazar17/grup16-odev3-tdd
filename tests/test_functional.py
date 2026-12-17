@@ -117,3 +117,13 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         )
         with self.assertRaises(NoSuchElementException):
             self.browser.find_element(By.ID, "student-result")
+
+    def test_e1_search_with_surrounding_spaces_finds_student(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search("  20260001  ")
+
+        self.wait.until(
+            lambda b: b.find_element(By.ID, "result-full-name").text == "Ada Deniz"
+        )
+        self.assertEqual(self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulundu.")

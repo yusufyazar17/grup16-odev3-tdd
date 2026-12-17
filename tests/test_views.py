@@ -76,3 +76,24 @@ def test_s6_empty_query_shows_prompt_without_card(client):
 
     assert element_text(html, "search-message") == "Öğrenci numarası giriniz."
     assert 'id="student-result"' not in html
+
+
+def test_e1_surrounding_spaces_are_ignored(client):
+    html = get_html(client, {"student_no": "  20260001  "})
+
+    assert element_text(html, "result-full-name") == "Ada Deniz"
+    assert element_text(html, "search-message") == "Öğrenci bulundu."
+
+
+def test_e1_only_spaces_is_treated_as_empty_query(client):
+    html = get_html(client, {"student_no": "   "})
+
+    assert element_text(html, "search-message") == "Öğrenci numarası giriniz."
+    assert 'id="student-result"' not in html
+
+
+def test_e1_inner_spaces_still_do_not_match(client):
+    html = get_html(client, {"student_no": "2026 0001"})
+
+    assert element_text(html, "search-message") == "Öğrenci bulunamadı."
+    assert 'id="student-result"' not in html
