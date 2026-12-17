@@ -12,6 +12,7 @@ from selenium import webdriver
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -58,7 +59,10 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         box = self.browser.find_element(By.ID, "student-no")
         box.clear()
         box.send_keys(student_no)
+        old_message = self.browser.find_element(By.ID, "search-message")
         self.browser.find_element(By.ID, "search-button").click()
+        # Sayfa yenilenene kadar bekle; eski sayfadaki öğelerle yarış oluşmasın.
+        self.wait.until(EC.staleness_of(old_message))
 
     def test_s2_search_known_number_shows_student(self):
         self.browser.get(self.base_url + "/")
