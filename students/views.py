@@ -5,7 +5,7 @@ from student_search import find_student
 
 
 def search(request):
-    student_no = request.GET.get("student_no", "")
+    student_no = request.GET.get("student_no", "").strip()
     student = find_student(STUDENTS, student_no)
     if student:
         message = "Öğrenci bulundu."
