@@ -53,3 +53,20 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         )
         with self.assertRaises(NoSuchElementException):
             self.browser.find_element(By.ID, "student-result")
+
+    def search(self, student_no):
+        box = self.browser.find_element(By.ID, "student-no")
+        box.clear()
+        box.send_keys(student_no)
+        self.browser.find_element(By.ID, "search-button").click()
+
+    def test_s2_search_known_number_shows_student(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search("20260001")
+
+        card = self.wait.until(lambda b: b.find_element(By.ID, "student-result"))
+        self.assertTrue(card.is_displayed())
+        self.assertEqual(self.browser.find_element(By.ID, "result-full-name").text, "Ada Deniz")
+        self.assertEqual(self.browser.find_element(By.ID, "result-student-no").text, "20260001")
+        self.assertEqual(self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulundu.")
