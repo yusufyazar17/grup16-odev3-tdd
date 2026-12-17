@@ -26,3 +26,7 @@ def test_s3_leading_zero_number_is_kept():
     result = find_student(STUDENTS, "02026004")
 
     assert result == {"student_no": "02026004", "full_name": "Oğuz Eren"}
+
+
+def test_s4_unknown_number_returns_none():
+    assert find_student(STUDENTS, "99999999") is None
