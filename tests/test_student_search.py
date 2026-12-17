@@ -30,3 +30,16 @@ def test_s3_leading_zero_number_is_kept():
 
 def test_s4_unknown_number_returns_none():
     assert find_student(STUDENTS, "99999999") is None
+
+
+def test_s5_partial_number_does_not_match():
+    assert find_student(STUDENTS, "2026") is None
+
+
+def test_s5_prefix_suffix_and_substring_do_not_match():
+    for partial in ("202600", "0001", "026000", "2026000"):
+        assert find_student(STUDENTS, partial) is None
+
+
+def test_s5_leading_zero_is_significant():
+    assert find_student(STUDENTS, "2026004") is None
