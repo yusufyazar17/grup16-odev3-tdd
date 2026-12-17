@@ -2,9 +2,26 @@
 <html lang="tr">
 <head>
     <meta charset="utf-8">
-    <title>Ödev 3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Öğrenci Sorgulama</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f4f6fb; color: #1f2937; margin: 0; }
+        main { max-width: 480px; margin: 4rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.6rem; }
+        form { display: flex; gap: .5rem; }
+        input[type=text] { flex: 1; padding: .6rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+        button { padding: .6rem 1rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+        #search-message { margin: 1rem 0; color: #475569; }
+    </style>
 </head>
 <body>
-    <h1>Başlangıç sayfası</h1>
+<main>
+    <h1>Öğrenci Sorgulama</h1>
+    <form method="get" action="/">
+        <input type="text" id="student-no" name="student_no" placeholder="Öğrenci numarası">
+        <button type="submit" id="search-button">Ara</button>
+    </form>
+    <p id="search-message">Öğrenci numarası giriniz.</p>
+</main>
 </body>
 </html>
