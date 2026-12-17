@@ -54,3 +54,11 @@ def test_s2_known_number_shows_result_card(client):
     assert element_text(html, "result-student-no") == "20260001"
     assert element_text(html, "result-full-name") == "Ada Deniz"
     assert element_text(html, "search-message") == "Öğrenci bulundu."
+
+
+def test_s3_second_student_is_not_pinned_to_first_record(client):
+    html = get_html(client, {"student_no": "20260002"})
+
+    assert element_text(html, "result-student-no") == "20260002"
+    assert element_text(html, "result-full-name") == "Ege Kaya"
+    assert "Ada Deniz" not in html
