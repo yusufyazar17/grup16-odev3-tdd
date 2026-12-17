@@ -81,3 +81,39 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         )
         with self.assertRaises(NoSuchElementException):
             self.browser.find_element(By.ID, "student-result")
+
+    def test_flow_initial_page_to_successful_search(self):
+        self.browser.get(self.base_url + "/")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text,
+            "Öğrenci numarası giriniz.",
+        )
+        with self.assertRaises(NoSuchElementException):
+            self.browser.find_element(By.ID, "student-result")
+
+        self.search("20260001")
+
+        self.wait.until(lambda b: b.find_element(By.ID, "student-result"))
+        self.assertEqual(self.browser.find_element(By.ID, "result-full-name").text, "Ada Deniz")
+        self.assertEqual(self.browser.find_element(By.ID, "search-message").text, "Öğrenci bulundu.")
+
+    def test_s7_consecutive_searches_refresh_result(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search("20260001")
+        self.wait.until(
+            lambda b: b.find_element(By.ID, "result-full-name").text == "Ada Deniz"
+        )
+
+        self.search("20260002")
+        self.wait.until(
+            lambda b: b.find_element(By.ID, "result-full-name").text == "Ege Kaya"
+        )
+        self.assertEqual(self.browser.find_element(By.ID, "result-student-no").text, "20260002")
+
+        self.search("99999999")
+        self.wait.until(
+            lambda b: b.find_element(By.ID, "search-message").text == "Öğrenci bulunamadı."
+        )
+        with self.assertRaises(NoSuchElementException):
+            self.browser.find_element(By.ID, "student-result")
