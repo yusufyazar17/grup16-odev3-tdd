@@ -47,3 +47,33 @@ def test_s5_leading_zero_is_significant():
 
 def test_s6_empty_query_returns_none():
     assert find_student(STUDENTS, "") is None
+
+
+def test_s8_query_does_not_change_source_records_or_order():
+    source = [dict(student) for student in STUDENTS]
+    snapshot = [dict(student) for student in source]
+
+    find_student(source, "20260002")
+    find_student(source, "99999999")
+    find_student(source, "")
+
+    assert source == snapshot
+
+
+def test_s8_repeated_query_gives_same_result():
+    first = find_student(STUDENTS, "20260003")
+    second = find_student(STUDENTS, "20260003")
+
+    assert first == second == {"student_no": "20260003", "full_name": "İpek Şen"}
+    assert find_student(STUDENTS, "99999999") is None
+    assert find_student(STUDENTS, "99999999") is None
+
+
+def test_s8_module_level_students_are_unchanged_after_queries():
+    before = [dict(student) for student in STUDENTS]
+
+    for number in ("20260001", "2026", "", "99999999", "02026004"):
+        find_student(STUDENTS, number)
+
+    assert STUDENTS == before
+    assert [s["student_no"] for s in STUDENTS] == ["20260001", "20260002", "20260003", "02026004"]
