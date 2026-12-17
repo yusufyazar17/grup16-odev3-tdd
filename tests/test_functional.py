@@ -9,7 +9,9 @@ import unittest
 
 import pytest
 from selenium import webdriver
+from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -39,5 +41,15 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         if hasattr(self, "browser"):
             self.browser.quit()
 
-    # TODO: S1 için ilk test metodunuzu ekleyiniz; sonra akışları genişletiniz.
-    # self.browser, self.wait ve self.base_url hazırlıkta tanımlanır.
+    def test_s1_initial_page_shows_form_and_prompt(self):
+        self.browser.get(self.base_url + "/")
+
+        self.assertIn("Öğrenci Sorgulama", self.browser.find_element(By.TAG_NAME, "h1").text)
+        self.assertTrue(self.browser.find_element(By.ID, "student-no").is_displayed())
+        self.assertTrue(self.browser.find_element(By.ID, "search-button").is_displayed())
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text,
+            "Öğrenci numarası giriniz.",
+        )
+        with self.assertRaises(NoSuchElementException):
+            self.browser.find_element(By.ID, "student-result")
